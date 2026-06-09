@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog Generator — Free Release Notes Creator</title>
+<meta name="description" content="Free online changelog generator. Create professional CHANGELOG.md files with drag-and-drop reordering, templates, and instant preview. Keep-a-Changelog format.">
+<meta name="keywords" content="changelog generator, release notes, keep a changelog, semantic versioning, conventional commits, markdown changelog">
+<meta property="og:title" content="Changelog Generator — Free Release Notes Creator">
+<meta property="og:description" content="Create professional CHANGELOG.md files with drag-and-drop reordering, templates, and instant preview.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://changelog-gen.pages.dev">
+<meta property="og:image" content="https://changelog-gen.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog Generator — Free Release Notes Creator">
+<meta name="twitter:description" content="Create professional CHANGELOG.md files with drag-and-drop reordering, templates, and instant preview.">
+<link rel="canonical" href="https://changelog-gen.pages.dev">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Changelog Generator",
+  "description": "Free online changelog generator. Create professional CHANGELOG.md files with drag-and-drop reordering, templates, and instant preview.",
+  "url": "https://changelog-gen.pages.dev",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "browserRequirements": "Requires JavaScript"
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#1c2333;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--accent:#58a6ff;--accent2:#1f6feb;--green:#3fb950;--orange:#d29922;--red:#f85149;--purple:#bc8cff;--cyan:#39d353}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-weight:600;line-height:1.3}
+
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{border-bottom:1px solid var(--border);padding:20px 0;background:var(--surface)}
+header .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.4rem;display:flex;align-items:center;gap:8px}
+header h1 span{font-size:1.6rem}
+header nav{display:flex;gap:16px;font-size:.9rem}
+header nav a{color:var(--text2);transition:color .2s}
+header nav a:hover{color:var(--accent);text-decoration:none}
+
+/* Hero */
+.hero{padding:60px 0 40px;text-align:center}
+.hero h2{font-size:2.2rem;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text2);font-size:1.1rem;max-width:600px;margin:0 auto 24px}
+.hero .btn{display:inline-block;padding:12px 28px;background:var(--accent2);color:#fff;border-radius:8px;font-weight:600;font-size:1rem;border:none;cursor:pointer;transition:background .2s}
+.hero .btn:hover{background:var(--accent);text-decoration:none}
+
+/* Sections */
+section{padding:40px 0}
+section:nth-child(even){background:var(--surface)}
+section h3{font-size:1.5rem;margin-bottom:20px}
+
+/* Cards */
+.card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:16px;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+
+/* Form elements */
+label{display:block;font-size:.85rem;color:var(--text2);margin-bottom:4px;font-weight:500}
+input[type="text"],input[type="date"],input[type="email"],textarea,select{
+  width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.95rem;outline:none;transition:border-color .2s
+}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:80px}
+.btn{padding:8px 16px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:.9rem;font-weight:500;transition:all .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn-danger{border-color:var(--red);color:var(--red)}
+.btn-danger:hover{background:var(--red);color:#fff}
+.btn-sm{padding:5px 10px;font-size:.8rem}
+
+/* Grid layouts */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* Template selector */
+.template-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:24px}
+.template-card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px;cursor:pointer;transition:all .2s;text-align:center}
+.template-card:hover,.template-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.template-card.active{background:rgba(88,166,255,.08)}
+.template-card h4{font-size:1rem;margin-bottom:4px}
+.template-card p{font-size:.8rem;color:var(--text2)}
+
+/* Version section */
+.version-section{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:20px}
+.version-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.version-header h4{font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.version-fields{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.version-fields>div{flex:1;min-width:150px}
+
+/* Category */
+.category{margin-bottom:16px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.category-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;cursor:pointer;user-select:none;background:rgba(255,255,255,.02)}
+.category-header:hover{background:rgba(255,255,255,.04)}
+.cat-label{font-weight:600;display:flex;align-items:center;gap:8px}
+.cat-badge{display:inline-block;width:10px;height:10px;border-radius:50%}
+.cat-count{font-size:.8rem;color:var(--text2)}
+.category-body{padding:0 16px 12px}
+.entry-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:6px 8px;background:var(--bg);border-radius:6px;cursor:grab;transition:opacity .15s}
+.entry-row.dragging{opacity:.4}
+.entry-row .drag-handle{color:var(--text2);cursor:grab;font-size:.9rem;user-select:none}
+.entry-row .entry-text{flex:1;font-size:.9rem}
+.entry-row .entry-delete{color:var(--text2);cursor:pointer;font-size:.85rem;padding:2px 6px;border:none;background:none}
+.entry-row .entry-delete:hover{color:var(--red)}
+.add-entry-row{display:flex;gap:8px;margin-top:8px}
+.add-entry-row input{flex:1}
+
+/* Output area */
+.output-tabs{display:flex;gap:0;margin-bottom:0}
+.output-tab{padding:10px 20px;background:var(--surface);border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;color:var(--text2);font-size:.9rem;font-weight:500}
+.output-tab.active{background:var(--surface2);color:var(--accent);border-bottom:1px solid var(--surface2);margin-bottom:-1px;position:relative;z-index:1}
+.output-panel{background:var(--surface2);border:1px solid var(--border);border-radius:0 0 10px 10px;padding:20px;display:none;position:relative}
+.output-panel.active{display:block}
+.output-panel pre{white-space:pre-wrap;word-break:break-word;font-family:'SF Mono',Monaco,'Cascadia Code',monospace;font-size:.88rem;line-height:1.6;max-height:500px;overflow-y:auto;padding:12px;background:var(--bg);border-radius:6px}
+.copy-btn{position:absolute;top:12px;right:12px}
+.preview-content{font-size:.92rem;line-height:1.7}
+.preview-content h2{margin:20px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.preview-content h3{margin:16px 0 6px;color:var(--accent)}
+.preview-content ul{margin:4px 0 8px 20px}
+.preview-content li{margin:2px 0}
+.preview-content strong{color:var(--green)}
+
+/* Features */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:24px;text-align:center}
+.feature-icon{font-size:2rem;margin-bottom:12px}
+.feature-card h4{margin-bottom:8px}
+.feature-card p{font-size:.9rem;color:var(--text2)}
+
+/* FAQ */
+.faq-item{border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 16px;cursor:pointer;font-weight:500;display:flex;justify-content:space-between;align-items:center;background:var(--surface2);user-select:none}
+.faq-q:hover{background:var(--surface)}
+.faq-q .arrow{transition:transform .2s;font-size:.8rem}
+.faq-q.open .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 16px;max-height:0;overflow:hidden;transition:all .3s;color:var(--text2);font-size:.92rem}
+.faq-a.open{padding:12px 16px;max-height:300px}
+
+/* Email widget */
+.email-widget{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:24px;text-align:center;max-width:500px;margin:0 auto}
+.email-widget h4{margin-bottom:8px}
+.email-widget p{color:var(--text2);font-size:.9rem;margin-bottom:16px}
+.email-form{display:flex;gap:8px}
+.email-form input{flex:1}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--text2);font-size:.85rem}
+footer .links{display:flex;gap:20px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+
+/* Notification */
+.toast{position:fixed;bottom:20px;right:20px;padding:12px 20px;background:var(--green);color:#fff;border-radius:8px;font-weight:500;transform:translateY(100px);opacity:0;transition:all .3s;z-index:999}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Empty state */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text2)}
+.empty-state .icon{font-size:2.5rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+  <h1><span>📋</span> Changelog Generator</h1>
+  <nav>
+    <a href="#editor">Editor</a>
+    <a href="#output">Output</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+  <h2>Professional Changelogs in Seconds</h2>
+  <p>Create beautiful, structured CHANGELOG.md files following the Keep a Changelog format. Drag-and-drop reordering, live preview, and multiple export options.</p>
+  <a href="#editor" class="btn">Start Generating →</a>
+</div>
+</section>
+
+<section id="editor">
+<div class="container">
+  <h3>📝 Editor</h3>
+
+  <div style="margin-bottom:20px">
+    <label style="margin-bottom:8px">Choose a Template</label>
+    <div class="template-grid">
+      <div class="template-card active" data-template="basic" onclick="selectTemplate('basic',this)">
+        <h4>📄 Basic</h4>
+        <p>Simple changelog with version sections</p>
+      </div>
+      <div class="template-card" data-template="semver" onclick="selectTemplate('semver',this)">
+        <h4>🔢 Semantic Versioning</h4>
+        <p>Follow SemVer conventions</p>
+      </div>
+      <div class="template-card" data-template="conventional" onclick="selectTemplate('conventional',this)">
+        <h4>⚡ Conventional Commits</h4>
+        <p>Align with commit message standards</p>
+      </div>
+      <div class="template-card" data-template="github" onclick="selectTemplate('github',this)">
+        <h4>🐙 GitHub Releases</h4>
+        <p>Optimized for GitHub release notes</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="addVersion()">+ Add Version</button>
+    <button class="btn" onclick="clearAll()">🗑 Clear All</button>
+  </div>
+
+  <div id="versions-container"></div>
+
+  <div id="empty-editor" class="empty-state">
+    <div class="icon">📋</div>
+    <p>No versions yet. Click <strong>"Add Version"</strong> to get started, or choose a template above.</p>
+  </div>
+</div>
+</section>
+
+<section id="output">
+<div class="container">
+  <h3>📦 Output</h3>
+  <div class="output-tabs">
+    <div class="output-tab active" onclick="switchTab('markdown',this)">Markdown</div>
+    <div class="output-tab" onclick="switchTab('preview',this)">Preview</div>
+  </div>
+  <div class="output-panel active" id="panel-markdown">
+    <button class="btn btn-sm copy-btn" onclick="copyMarkdown()">📋 Copy</button>
+    <pre id="markdown-output"></pre>
+  </div>
+  <div class="output-panel" id="panel-preview">
+    <div class="preview-content" id="preview-output"></div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="copyMarkdown()">📋 Copy Markdown</button>
+    <button class="btn" onclick="downloadMd()">⬇ Download CHANGELOG.md</button>
+    <button class="btn" onclick="downloadHtml()">🌐 Download as HTML</button>
+  </div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+  <h3>✨ Features</h3>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🖱</div>
+      <h4>Drag & Drop Reorder</h4>
+      <p>Intuitively reorder entries within each category by dragging them into the perfect sequence.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📐</div>
+      <h4>Keep a Changelog Format</h4>
+      <p>Follows the industry-standard Keep a Changelog format with Added, Changed, Deprecated, Removed, Fixed, and Security sections.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h4>Live Markdown Preview</h4>
+      <p>See a rendered preview of your changelog as you build it — no guesswork about the final output.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📁</div>
+      <h4>Multiple Export Options</h4>
+      <p>Copy to clipboard, download as .md, or export as a styled standalone HTML file — ready to share or publish.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+  <h3>❓ FAQ</h3>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What is a changelog and why do I need one? <span class="arrow">▼</span></div>
+    <div class="faq-a">A changelog is a curated, chronologically ordered list of notable changes for a project. It helps users and contributors understand what's new, what's fixed, and what's been removed between releases. A well-maintained changelog improves transparency and makes version upgrades easier for everyone.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What format does this tool use? <span class="arrow">▼</span></div>
+    <div class="faq-a">This generator follows the <a href="https://keepachangelog.com" target="_blank">Keep a Changelog</a> format, which organizes changes into six categories: Added, Changed, Deprecated, Removed, Fixed, and Security. This is the most widely adopted changelog format in open-source and professional software development.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is my data stored anywhere? <span class="arrow">▼</span></div>
+    <div class="faq-a">No. Everything runs locally in your browser. Your changelog data never leaves your device — there are no servers, databases, or analytics. You can use this tool with complete confidence that your release information stays private.</div>
+  </div>
+</div>
+</section>
+
+<section style="padding:40px 0">
+<div class="container">
+  <div class="email-widget">
+    <h4>📬 Get Changelog Tips & Updates</h4>
+    <p>Receive best practices for writing great changelogs and new feature announcements.</p>
+    <div class="email-form">
+      <input type="email" id="email-input" placeholder="you@example.com">
+      <button class="btn btn-primary" onclick="subscribe()">Subscribe</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+  <div class="links">
+    <a href="#editor">Editor</a>
+    <a href="#output">Output</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <p>Changelog Generator — Free, open-source release notes creator. No data stored. Built with ❤️</p>
+</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATEGORIES = [
+  { key: 'added', label: 'Added', color: '#3fb950', icon: '➕' },
+  { key: 'changed', label: 'Changed', color: '#58a6ff', icon: '🔄' },
+  { key: 'deprecated', label: 'Deprecated', color: '#d29922', icon: '⚠' },
+  { key: 'removed', label: 'Removed', color: '#f85149', icon: '🗑' },
+  { key: 'fixed', label: 'Fixed', color: '#bc8cff', icon: '🐛' },
+  { key: 'security', label: 'Security', color: '#39d353', icon: '🔒' }
+];
+
+const TEMPLATES = {
+  basic: {
+    title: 'Changelog',
+    description: 'All notable changes to this project will be documented in this file.',
+    versions: [
+      { version: '0.1.0', date: new Date().toISOString().split('T')[0], entries: { added: ['Initial release'] } }
+    ]
+  },
+  semver: {
+    title: 'Changelog',
+    description: 'All notable changes to this project will be documented in this file.\n\nThe format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),\nand this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).',
+    versions: [
+      { version: '1.0.0', date: new Date().toISOString().split('T')[0], entries: { added: ['Stable API for public consumption'] } },
+      { version: '0.2.0', date: '2025-12-15', entries: { added: ['New feature X'], changed: ['Improved performance of Y'], deprecated: ['Old API endpoint (use /v2 instead)'] } },
+      { version: '0.1.0', date: '2025-11-01', entries: { added: ['Initial beta release'] } }
+    ]
+  },
+  conventional: {
+    title: 'Changelog',
+    description: 'All notable changes to this project will be documented in this file.\n\nBased on [Conventional Commits](https://www.conventionalcommits.org/) and [Keep a Changelog](https://keepachangelog.com/).',
+    versions: [
+      { version: '2.0.0', date: new Date().toISOString().split('T')[0], entries: { added: ['feat: new dashboard analytics module'], changed: ['refactor!: migrated from REST to GraphQL (breaking change)'], fixed: ['fix: resolved timeout on bulk imports'] } }
+    ]
+  },
+  github: {
+    title: 'Release Notes',
+    description: 'Automated release notes for GitHub Releases.\n\nGenerated with [Changelog Generator](https://changelog-gen.pages.dev).',
+    versions: [
+      { version: 'v3.0.0', date: new Date().toISOString().split('T')[0], entries: { added: ['🚀 New real-time collaboration engine', '📦 Plugin SDK for third-party extensions'], changed: ['⚡ 40% faster page loads with new caching layer'], fixed: ['🐛 Fixed login redirect loop on Safari', '🐛 Resolved memory leak in WebSocket handler'], security: ['🔒 Upgraded dependencies to patch CVE-2025-*'] } }
+    ]
+  }
+};
+
+let state = { template: 'basic', versions: [], nextId: 1 };
+
+function uid() { return state.nextId++; }
+
+function selectTemplate(name, el) {
+  document.querySelectorAll('.template-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  state.template = name;
+  const t = TEMPLATES[name];
+  state.versions = [];
+  for (const v of t.versions) {
+    const version = { id: uid(), version: v.version, date: v.date, collapsed: false, entries: {} };
+    for (const cat of CATEGORIES) {
+      version.entries[cat.key] = (v.entries[cat.key] || []).map(text => ({ id: uid(), text }));
+    }
+    state.versions.push(version);
+  }
+  render();
+}
+
+function addVersion() {
+  const v = { id: uid(), version: '', date: new Date().toISOString().split('T')[0], collapsed: false, entries: {} };
+  for (const cat of CATEGORIES) v.entries[cat.key] = [];
+  state.versions.unshift(v);
+  render();
+}
+
+function removeVersion(id) {
+  state.versions = state.versions.filter(v => v.id !== id);
+  render();
+}
+
+function updateVersionField(id, field, value) {
+  const v = state.versions.find(v => v.id === id);
+  if (v) { v[field] = value; generateOutput(); }
+}
+
+function toggleCategory(versionId, catKey) {
+  // Just re-render to toggle visual
+}
+
+function addEntry(versionId, catKey, inputEl) {
+  const text = inputEl.value.trim();
+  if (!text) return;
+  const v = state.versions.find(v => v.id === versionId);
+  if (!v) return;
+  v.entries[catKey].push({ id: uid(), text });
+  inputEl.value = '';
+  render();
+}
+
+function removeEntry(versionId, catKey, entryId) {
+  const v = state.versions.find(v => v.id === versionId);
+  if (!v) return;
+  v.entries[catKey] = v.entries[catKey].filter(e => e.id !== entryId);
+  render();
+}
+
+function clearAll() {
+  state.versions = [];
+  render();
+}
+
+// Drag state
+let dragInfo = null;
+
+function onDragStart(e, versionId, catKey, entryId) {
+  dragInfo = { versionId, catKey, entryId };
+  e.target.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', '');
+}
+
+function onDragEnd(e) {
+  e.target.classList.remove('dragging');
+  dragInfo = null;
+}
+
+function onDragOver(e, versionId, catKey, entryId) {
+  e.preventDefault();
+  if (!dragInfo) return;
+  if (dragInfo.versionId !== versionId || dragInfo.catKey !== catKey) return;
+  if (dragInfo.entryId === entryId) return;
+
+  const v = state.versions.find(v => v.id === versionId);
+  if (!v) return;
+  const entries = v.entries[catKey];
+  const fromIdx = entries.findIndex(e => e.id === dragInfo.entryId);
+  const toIdx = entries.findIndex(e => e.id === entryId);
+  if (fromIdx < 0 || toIdx < 0) return;
+
+  const [moved] = entries.splice(fromIdx, 1);
+  entries.splice(toIdx, 0, moved);
+  dragInfo.entryId = entryId;
+  render();
+}
+
+function render() {
+  const container = document.getElementById('versions-container');
+  const empty = document.getElementById('empty-editor');
+
+  if (state.versions.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    generateOutput();
+    return;
+  }
+  empty.style.display = 'none';
+
+  container.innerHTML = state.versions.map(v => {
+    const catHtml = CATEGORIES.map(cat => {
+      const entries = v.entries[cat.key] || [];
+      const entryRows = entries.map(entry =>
+        `<div class="entry-row" draggable="true"
+              ondragstart="onDragStart(event,${v.id},'${cat.key}',${entry.id})"
+              ondragend="onDragEnd(event)"
+              ondragover="onDragOver(event,${v.id},'${cat.key}',${entry.id})">
+          <span class="drag-handle">⠿</span>
+          <span class="entry-text">${escHtml(entry.text)}</span>
+          <button class="entry-delete" onclick="removeEntry(${v.id},'${cat.key}',${entry.id})" title="Remove">✕</button>
+        </div>`
+      ).join('');
+
+      return `<div class="category">
+        <div class="category-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+          <span class="cat-label"><span class="cat-badge" style="background:${cat.color}"></span>${cat.icon} ${cat.label}</span>
+          <span class="cat-count">${entries.length} item${entries.length!==1?'s':''}</span>
+        </div>
+        <div class="category-body">
+          ${entryRows}
+          <div class="add-entry-row">
+            <input type="text" placeholder="Describe what was ${cat.label.toLowerCase()}…" onkeydown="if(event.key==='Enter')addEntry(${v.id},'${cat.key}',this)">
+            <button class="btn btn-sm" onclick="addEntry(${v.id},'${cat.key}',this.previousElementSibling)">Add</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<div class="version-section" data-vid="${v.id}">
+      <div class="version-header">
+        <h4>🏷 Version ${v.version || '(untitled)'}</h4>
+        <button class="btn btn-sm btn-danger" onclick="removeVersion(${v.id})">Remove</button>
+      </div>
+      <div class="version-fields">
+        <div><label>Version</label><input type="text" value="${escHtml(v.version)}" placeholder="e.g. 1.2.0" oninput="updateVersionField(${v.id},'version',this.value)"></div>
+        <div><label>Date</label><input type="date" value="${v.date}" oninput="updateVersionField(${v.id},'date',this.value)"></div>
+      </div>
+      ${catHtml}
+    </div>`;
+  }).join('');
+
+  generateOutput();
+}
+
+function generateOutput() {
+  const md = buildMarkdown();
+  document.getElementById('markdown-output').textContent = md;
+  document.getElementById('preview-output').innerHTML = renderPreview(md);
+}
+
+function buildMarkdown() {
+  const t = TEMPLATES[state.template];
+  let md = `# ${t.title}\n\n${t.description}\n\n`;
+
+  for (const v of state.versions) {
+    const dateStr = v.date || 'YYYY-MM-DD';
+    md += `## [${v.version || 'Unreleased'}] - ${dateStr}\n\n`;
+
+    let hasAny = false;
+    for (const cat of CATEGORIES) {
+      const entries = v.entries[cat.key] || [];
+      if (entries.length === 0) continue;
+      hasAny = true;
+      md += `### ${cat.label}\n\n`;
+      for (const entry of entries) {
+        md += `- ${entry.text}\n`;
+      }
+      md += '\n';
+    }
+    if (!hasAny) md += '_No changes yet._\n\n';
+  }
+  return md.trim() + '\n';
+}
+
+function renderPreview(md) {
+  let html = escHtml(md);
+  // Headings
+  html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  // Bold
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Links
+  html = html.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>');
+  // Lists
+  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+  // Emphasis
+  html = html.replace(/_(.+?)_/g, '<em>$1</em>');
+  // Paragraphs
+  html = html.replace(/\n\n/g, '<br><br>');
+  return html;
+}
+
+function escHtml(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll('.output-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.output-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+function copyMarkdown() {
+  const md = buildMarkdown();
+  navigator.clipboard.writeText(md).then(() => showToast('Markdown copied to clipboard!'));
+}
+
+function downloadMd() {
+  const md = buildMarkdown();
+  download('CHANGELOG.md', md, 'text/markdown');
+  showToast('CHANGELOG.md downloaded!');
+}
+
+function downloadHtml() {
+  const md = buildMarkdown();
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Changelog</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:800px;margin:40px auto;padding:0 20px;background:#0d1117;color:#e6edf3;line-height:1.6}
+h1{border-bottom:1px solid #30363d;padding-bottom:10px}h2{margin-top:32px;border-bottom:1px solid #30363d;padding-bottom:6px}
+h3{color:#58a6ff;margin-top:20px}ul{margin:8px 0 8px 24px}li{margin:4px 0}a{color:#58a6ff}em{color:#8b949e}
+code{background:#161b22;padding:2px 6px;border-radius:3px;font-size:.9em}
+pre{background:#161b22;padding:16px;border-radius:8px;overflow-x:auto}</style>
+</head><body>${renderPreview(md)}</body></html>`;
+  download('changelog.html', html, 'text/html');
+  showToast('HTML file downloaded!');
+}
+
+function download(name, content, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function toggleFaq(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+
+function subscribe() {
+  const email = document.getElementById('email-input').value.trim();
+  if (!email || !email.includes('@')) return showToast('Please enter a valid email.');
+  showToast('Thanks for subscribing! 🎉');
+  document.getElementById('email-input').value = '';
+}
+
+// Init with basic template
+selectTemplate('basic', document.querySelector('[data-template="basic"]'));
+</script>
+</body>
+</html>
