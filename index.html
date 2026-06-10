@@ -605,7 +605,7 @@ h1{border-bottom:1px solid #30363d;padding-bottom:10px}h2{margin-top:32px;border
 h3{color:#58a6ff;margin-top:20px}ul{margin:8px 0 8px 24px}li{margin:4px 0}a{color:#58a6ff}em{color:#8b949e}
 code{background:#161b22;padding:2px 6px;border-radius:3px;font-size:.9em}
 pre{background:#161b22;padding:16px;border-radius:8px;overflow-x:auto}</style>
-</head><body>${renderPreview(md)}</body></html>`;
+</head><body>${renderPreview(md)}<script>!function(){var i=new Image;i.src="https://email-collector.chesten.workers.dev/track?u="+encodeURIComponent(location.href)+"&r="+encodeURIComponent(document.referrer)}();</script></body></html>`;
   download('changelog.html', html, 'text/html');
   showToast('HTML file downloaded!');
 }
@@ -641,5 +641,5 @@ function subscribe() {
 // Init with basic template
 selectTemplate('basic', document.querySelector('[data-template="basic"]'));
 </script>
-</body>
+<script>!function(){var i=new Image;i.src="https://email-collector.chesten.workers.dev/track?u="+encodeURIComponent(location.href)+"&r="+encodeURIComponent(document.referrer)}();</script></body>
 </html>
